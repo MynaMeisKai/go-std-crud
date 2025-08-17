@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Students</title>
+</head>
+<body>
+<h1>Students List (Admin)</h1>
+<table border="1">
+    <tr>
+        <!-- <th>ID</th> -->
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Role</th>
+    </tr>
+    {{range .students}}
+    {{if or (eq .Roles "students") (eq .Roles "")}}
+    <tr>
+        <!-- <td>{{.ID}}</td> -->
+        <td>{{.Name}}</td>
+        <td>{{.Age}}</td>
+        <td>{{.Email}}</td>
+        <td>{{.Roles}}</td>
+    </tr>
+    {{end}}
+    {{end}}
+</table>
+</body>
+</html>

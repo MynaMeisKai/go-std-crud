@@ -14,8 +14,10 @@ func main(){
 
 	//  init routes 
 	r := gin.Default()
-	routes.StudentRoutes(r)
 
+	r.LoadHTMLGlob("templates/*")
+	routes.StudentRoutes(r)
+	// routes.AdminRoutes(r)
 	log.Println("server running....")
 
 	r.Run(":8080")
